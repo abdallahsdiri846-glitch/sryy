@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔒 Operation: Sama7ni Ya Rou7i 3la kathrt lmachekl 🥺</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #f0e6ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-cute {
+            font-family: 'Comfortaa', cursive;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .shake-effect { animation: shake 0.3s ease-in-out; }
+        
+        .heart-float {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            color: rgba(244, 63, 94, 0.4);
+            animation: floatUp 6s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+        .polaroid {
+            background: white;
+            padding: 16px;
+            padding-bottom: 32px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: all 0.3s ease;
+        }
+        .polaroid:hover { transform: rotate(0deg) scale(1.03); }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 25px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-right: 15px solid white;
+            border-bottom: 10px solid transparent;
+        }
+        /* Roulette rotation */
+        .wheel-spin {
+            transition: transform 3s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4">
+
+    <div id="hearts-bg" class="absolute inset-0 overflow-hidden w-full h-full pointer-events-none z-0"></div>
+
+    <div class="z-10 text-center mb-6">
+        <span class="bg-rose-500 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider shadow-sm">
+            <i class="fa-solid fa-heart-crack mr-1"></i> Operation: Fix Us v2.0
+        </span>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="relative z-10 w-full max-w-4xl bg-white/85 backdrop-blur-md rounded-3xl shadow-2xl p-6 md:p-10 border border-pink-100 min-h-[550px] flex flex-col justify-between">
+        
+        <!-- PAGE 1: SECURITY GATE -->
+        <div id="page-quiz" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="flex flex-col space-y-6">
+                <div class="space-y-2">
+                    <h2 class="text-3xl font-cute font-bold text-gray-800 flex items-center gap-2">
+                        <span>🔒</span> The Memory Vault
+                    </h2>
+                    <p class="text-sm text-gray-500">You must prove your identity before getting the sweet stuff.</p>
+                </div>
+
+                <div class="bg-pink-50 border border-pink-100 rounded-2xl p-6 space-y-4">
+                    <label class="block text-gray-700 font-bold text-lg">
+                        A7ssn nhar fi 7yeti? 🥺💗
+                    </label>
+                    
+                    <input type="text" id="code-input" placeholder="Enter the code..." 
+                           class="w-full px-4 py-3 text-center text-xl font-mono tracking-widest bg-white border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none transition"
+                           maxlength="10">
+
+                    <button onclick="checkApologyCode()" 
+                            class="w-full bg-pink-500 hover:bg-pink-600 active:scale-95 text-white font-bold py-3 rounded-xl shadow-lg shadow-pink-200 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-key"></i> Verify & Unlock
+                    </button>
+                    
+                    <div id="feedback-box" class="hidden text-center p-3 rounded-xl text-sm font-semibold transition-all"></div>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center relative">
+                <div class="polaroid w-72 relative">
+                    <img id="gf-photo" src="WhatsApp Image 2026-06-18 at 10.10.52 AM.jpeg" 
+                         alt="My Cute Bae" class="w-full h-64 object-cover rounded-md mb-4 bg-pink-100">
+                    <p class="text-center font-cute text-rose-500 font-bold text-lg">My Love ✨</p>
+                    <div class="absolute -top-4 -left-4 bg-pink-400 text-white rounded-full w-8 h-8 flex items-center justify-center shadow-md transform -rotate-12">
+                        <i class="fa-solid fa-thumbtack"></i>
+                    </div>
+                </div>
+
+                <div class="absolute -bottom-10 right-4 transform rotate-12 flex items-center gap-2">
+                    <svg class="w-16 h-16 text-rose-500 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+                    </svg>
+                </div>
+
+                <div class="absolute -top-12 -right-4 bg-white border border-pink-100 rounded-2xl p-4 shadow-lg w-52 speech-bubble">
+                    <p class="text-xs md:text-sm text-gray-700 font-bold leading-relaxed">
+                        Ti chou moza w t7ibini ma n8irich ? 🙂🤦💗
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: THE APOLOGY DASHBOARD -->
+        <div id="page-dashboard" class="hidden flex-col space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl md:text-4xl font-cute font-bold text-gray-800">
+                    🎉 Gate Unlocked: Level 2 reached!
+                </h2>
+                <p class="text-gray-600">The interactive space where you can torture me and make up with me.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Left Column: The Love-O-Meter Game -->
+                <div class="bg-purple-50 rounded-2xl p-6 border border-purple-100 flex flex-col justify-between space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-purple-800 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-heart-circle-bolt animate-bounce"></i> 1. The Love-O-Meter
+                        </h3>
+                        <p class="text-sm text-purple-600">Spam this giant heart to charge the system up to 100% and unlock my punishment Roulette!</p>
+                    </div>
+
+                    <div class="flex items-center justify-center py-4">
+                        <button onclick="chargeLoveMeter()" id="meter-heart-btn" class="text-6xl md:text-7xl transform active:scale-75 hover:scale-110 transition duration-100 ease-out focus:outline-none">
+                            ❤️
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm font-bold text-purple-800">
+                            <span>Forgiveness Charger:</span>
+                            <span id="meter-percent">0%</span>
+                        </div>
+                        <div class="w-full bg-purple-200 h-6 rounded-full overflow-hidden shadow-inner">
+                            <div id="meter-bar" class="bg-gradient-to-r from-pink-500 to-purple-600 h-full w-0 transition-all duration-200"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: The Punishment Roulette Wheel (No WhatsApp, purely interactive) -->
+                <div class="bg-amber-50 rounded-2xl p-6 border border-amber-100 flex flex-col justify-between relative overflow-hidden items-center text-center">
+                    
+                    <!-- Lock Overlay -->
+                    <div id="coupons-lock" class="absolute inset-0 bg-white/70 backdrop-blur-sm z-20 flex flex-col items-center justify-center text-center p-4">
+                        <i class="fa-solid fa-lock text-4xl text-amber-500 mb-2 animate-bounce"></i>
+                        <p class="font-bold text-gray-700 text-lg">Roulette Locked!</p>
+                        <p class="text-xs text-gray-500 px-6">Charge the Love-O-Meter on the left to 100% to unlock my punishments!</p>
+                    </div>
+
+                    <div class="w-full mb-2">
+                        <h3 class="text-xl font-bold text-amber-800 flex items-center justify-center gap-2 mb-1">
+                            <i class="fa-solid fa-circle-radiation animate-spin text-amber-600" style="animation-duration: 4s;"></i> 2. The Punishment Wheel
+                        </h3>
+                        <p class="text-xs text-amber-600">Spin the wheel to choose my sentence. Whatever it lands on, I must execute!</p>
+                    </div>
+
+                    <!-- Simplified Interactive Visual Wheel Component -->
+                    <div class="relative w-40 h-40 bg-white border-4 border-amber-400 rounded-full flex items-center justify-center shadow-md overflow-hidden">
+                        <div id="wheel-element" class="absolute inset-0 w-full h-full wheel-spin flex items-center justify-center font-bold text-3xl">
+                            🎡
+                        </div>
+                        <!-- Center pin indicator -->
+                        <div class="absolute w-4 h-4 bg-amber-500 rounded-full z-10 shadow"></div>
+                        <div class="absolute top-0 text-rose-600 text-xl z-10" style="transform: translateY(-5px); font-weight: 900;">▼</div>
+                    </div>
+
+                    <button onclick="spinTheWheel()" id="spin-btn" class="mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-2 rounded-xl shadow-md transition transform active:scale-95">
+                        Spin My Fate 🎲
+                    </button>
+
+                    <div id="wheel-result" class="mt-3 text-sm font-bold text-amber-900 bg-amber-100/60 px-4 py-2 rounded-xl border border-amber-200 min-h-[40px] flex items-center justify-center w-full">
+                        Click Spin to decide my destiny!
+                    </div>
+                </div>
+            </div>
+
+            <!-- THE FINAL DECISION (The Runaway No Button) -->
+            <div id="final-decision-section" class="hidden flex-col items-center bg-rose-50 rounded-2xl p-6 border border-rose-100 space-y-4">
+                <div class="text-center">
+                    <h3 class="text-2xl font-cute font-bold text-rose-800">Do you officially forgive me? 👉👈</h3>
+                    <p class="text-sm text-rose-500">Normal operations will be restored upon acceptance.</p>
+                </div>
+
+                <div class="flex flex-row gap-6 relative w-full justify-center items-center py-4 h-24">
+                    <button onclick="acceptForgiveness()" 
+                            class="bg-green-500 hover:bg-green-600 text-white font-bold px-8 py-3 rounded-xl shadow-lg shadow-green-200 transition transform hover:scale-115 active:scale-95 z-30">
+                        YES ❤️
+                    </button>
+
+                    <button id="runaway-btn" 
+                            class="absolute bg-rose-400 text-white font-bold px-8 py-3 rounded-xl shadow-lg transition duration-200 z-40 whitespace-nowrap">
+                        NO 💀
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="border-t border-pink-50 pt-4 flex flex-row justify-between text-xs text-gray-400 items-center z-10">
+            <span>Made with 💖 for my beautiful Girlfriend</span>
+            <span>no.more.fights.js v2.0</span>
+        </div>
+    </div>
+
+    <!-- Success Modal Popup -->
+    <div id="success-modal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center space-y-6 transform scale-90 transition-all duration-300 border-4 border-green-400">
+            <div class="text-7xl animate-pulse">🎉👩‍❤️‍👨✨</div>
+            <h3 class="text-3xl font-cute font-bold text-gray-800">System Reboot: Fixed!</h3>
+            <p class="text-gray-600 leading-relaxed text-lg">
+                Thank you for being the sweetest, most understanding girl in the world! I promise to always upgrade my system for you. No more bugs! 💖
+            </p>
+            <div class="bg-green-50 rounded-xl p-4 text-sm text-green-700 font-bold">
+                Status: Fully Reconciled ✨
+            </div>
+            <button onclick="closeSuccessModal()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl transition">
+                Close & Love Me
+            </button>
+        </div>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        const correctCode = "1212";
+        let attemptCounter = 0;
+
+        // Floating Hearts
+        function generateHearts() {
+            const container = document.getElementById('hearts-bg');
+            const hearts = ['❤️', '💖', '💗', '💕', '🌸', '✨'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-float');
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 7000);
+            }, 600);
+        }
+        generateHearts();
+
+        // Check password
+        function checkApologyCode() {
+            const inputField = document.getElementById('code-input');
+            const userCode = inputField.value.trim();
+            const feedback = document.getElementById('feedback-box');
+
+            feedback.classList.remove('hidden', 'bg-rose-100', 'bg-green-500', 'text-white', 'text-rose-800');
+            inputField.classList.remove('shake-effect');
+
+            if (userCode === correctCode) {
+                feedback.classList.add('bg-green-500', 'text-white');
+                feedback.innerHTML = "🎉 Access Granted... Loading dashboard! ✨";
+                feedback.classList.remove('hidden');
+
+                setTimeout(() => {
+                    document.getElementById('page-quiz').classList.add('hidden');
+                    document.getElementById('page-dashboard').classList.remove('hidden');
+                    document.getElementById('page-dashboard').classList.add('flex');
+                }, 1000);
+            } else {
+                attemptCounter++;
+                void inputField.offsetWidth; 
+                inputField.classList.add('shake-effect');
+                feedback.classList.add('bg-rose-100', 'text-rose-800');
+                feedback.classList.remove('hidden');
+
+                if (attemptCounter < 3) {
+                    feedback.innerHTML = `Try again babyyy 🥲💗 <br>(${attemptCounter}/3 attempts)`;
+                } else {
+                    feedback.innerHTML = "w9teh twldti a ji7cha 🙂🙂 <br>Hint: My best day is 12th December! Type 1212!";
+                }
+            }
+        }
+
+        // Love-O-Meter
+        let lovePower = 0;
+        function chargeLoveMeter() {
+            if (lovePower >= 100) return;
+            lovePower += 10;
+            if (lovePower > 100) lovePower = 100;
+
+            document.getElementById('meter-percent').innerText = `${lovePower}%`;
+            document.getElementById('meter-bar').style.width = `${lovePower}%`;
+
+            const heart = document.getElementById('meter-heart-btn');
+            heart.classList.add('scale-125');
+            setTimeout(() => heart.classList.remove('scale-125'), 100);
+
+            if (lovePower === 100) {
+                document.getElementById('coupons-lock').classList.add('hidden');
+                const finalChoice = document.getElementById('final-decision-section');
+                finalChoice.classList.remove('hidden');
+                finalChoice.classList.add('flex');
+            }
+        }
+
+        // The Punishment Roulette Logic (Internal data, no web external triggers)
+        const punishments = [
+    "T7kili ay sir n7b n3rfou 3lik (No secrets allowed)! 🤫🔍",
+    "Tsa7e7 3la 3a9d: No arguments mta3 2 weeks jemla! 🤐✨",
+    "No hugs and kisses for today... punishment s3iba ama lezm! 😭💔",
+    "Lezm twali t7bni akthr kol youm mili knt t7bni bih! 📈💗"
+];
+        
+        let isSpinning = false;
+        let currentRotation = 0;
+
+        function spinTheWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            
+            const wheel = document.getElementById('wheel-element');
+            const resultBox = document.getElementById('wheel-result');
+            
+            resultBox.innerText = "Deciding your sentence... 🔍";
+            
+            // Generate full clean spin rotations
+            const extraDegrees = Math.floor(Math.random() * 360) + 1440; 
+            currentRotation += extraDegrees;
+            wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                const randomPunishment = punishments[Math.floor(Math.random() * punishments.length)];
+                resultBox.innerHTML = `⚖️ <b>Your Verdict:</b> ${randomPunishment}`;
+            }, 3000);
+        }
+
+        // Runaway Button
+        const noBtn = document.getElementById('runaway-btn');
+        function escapeNo() {
+            const x = Math.random() * (window.innerWidth - 150) - (window.innerWidth / 2) + 75;
+            const y = Math.random() * (window.innerHeight - 150) - (window.innerHeight / 2) + 75;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+            noBtn.classList.add('bg-red-600');
+            noBtn.innerText = "You can't click this! 😂";
+        }
+        noBtn.addEventListener('mouseenter', escapeNo);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); escapeNo(); });
+
+        function acceptForgiveness() {
+            document.getElementById('success-modal').classList.remove('hidden');
+            document.getElementById('success-modal').classList.add('flex');
+        }
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
